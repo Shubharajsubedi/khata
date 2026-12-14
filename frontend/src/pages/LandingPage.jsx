@@ -1,8 +1,14 @@
+
+import NormalNavbar from '@/components/Reusable/NormalNavbar'
 import React from 'react'
 
 const LandingPage = () => {
   return (
-    <div>LandingPage</div>
+    <div>
+        <div>
+            <NormalNavbar/>
+        </div>
+    </div>
   )
 }
 

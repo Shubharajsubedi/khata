@@ -13,6 +13,7 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api/api"
 import { useForm } from "react-hook-form";
+import Navbar from "@/components/Reusable/Navbar";
 
 export default function Login() {
   const {
@@ -55,72 +56,76 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-100 p-4">
-      <Card className="w-full max-w-md shadow-xl">
-        <CardHeader className="text-center">
-          <CardTitle className="text-3xl font-bold">
-            Khata App
-          </CardTitle>
+    <>
+    
+        <div className="min-h-screen flex items-center justify-center bg-slate-100 p-4">
+            
+        <Card className="w-full max-w-md shadow-xl">
+            <CardHeader className="text-center">
+            <CardTitle className="text-3xl font-bold">
+                Khata App
+            </CardTitle>
 
-          <CardDescription>
-            Login to your account
-          </CardDescription>
-        </CardHeader>
+            <CardDescription>
+                Login to your account
+            </CardDescription>
+            </CardHeader>
 
-        <CardContent>
-          <form
-            onSubmit={handleSubmit(handleLogin)}
-            className="space-y-5"
-          >
-            <div className="space-y-2">
-              <Label>Email</Label>
-              <Input
-                type="email"
-                placeholder="Enter your email"
-                {...register("email", {
-                  required: "Email is required",
-                })}
-              />
-              {errors.email && (
-                <p className="text-sm text-red-500">
-                  {errors.email.message}
-                </p>
-              )}
-            </div>
+            <CardContent>
+            <form
+                onSubmit={handleSubmit(handleLogin)}
+                className="space-y-5"
+            >
+                <div className="space-y-2">
+                <Label>Email</Label>
+                <Input
+                    type="email"
+                    placeholder="Enter your email"
+                    {...register("email", {
+                    required: "Email is required",
+                    })}
+                />
+                {errors.email && (
+                    <p className="text-sm text-red-500">
+                    {errors.email.message}
+                    </p>
+                )}
+                </div>
 
-            <div className="space-y-2">
-              <Label>Password</Label>
-              <Input
-                type="password"
-                placeholder="Enter your password"
-                {...register("password", {
-                  required: "Password is required",
-                  minLength: {
-                    value: 4,
-                    message: "Password must be at least 4 characters",
-                  },
-                })}
-              />
-              {errors.password && (
-                <p className="text-sm text-red-500">
-                  {errors.password.message}
-                </p>
-              )}
-            </div>
+                <div className="space-y-2">
+                <Label>Password</Label>
+                <Input
+                    type="password"
+                    placeholder="Enter your password"
+                    {...register("password", {
+                    required: "Password is required",
+                    minLength: {
+                        value: 4,
+                        message: "Password must be at least 4 characters",
+                    },
+                    })}
+                />
+                {errors.password && (
+                    <p className="text-sm text-red-500">
+                    {errors.password.message}
+                    </p>
+                )}
+                </div>
 
-            <Button type="submit" className="w-full">
-              Login
-            </Button>
-          </form>
+                <Button type="submit" className="w-full">
+                Login
+                </Button>
+            </form>
 
-          <p className="text-center text-sm mt-5">
-            Don't have an account?{" "}
-            <Link to="/register" className="text-blue-600 font-medium">
-              Register
-            </Link>
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+            <p className="text-center text-sm mt-5">
+                Don't have an account?{" "}
+                <Link to="/register" className="text-blue-600 font-medium">
+                Register
+                </Link>
+            </p>
+            </CardContent>
+        </Card>
+        </div>
+    </>
   );
 }
